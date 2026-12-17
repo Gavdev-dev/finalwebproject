@@ -1,0 +1,202 @@
+/* Custom From-Scratch Stylesheet */
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #eef3ed; /* Soft sage-tinted neutral background */
+    color: #1e2d24; /* Deep forest charcoal text */
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.65;
+}
+
+/* Header / Navigation Div */
+.top-nav {
+    background-color: #214030;
+    color: #f4f7f4;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    font-family: 'Trebuchet MS', Helvetica, sans-serif;
+}
+
+.top-nav a {
+    color: #dcebe0;
+    text-decoration: none;
+    margin-left: 18px;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.top-nav a:hover {
+    color: #f7b267;
+    text-decoration: underline;
+}
+
+.site-brand {
+    font-size: 1.25rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+/* Hero Banner Div */
+.hero-banner {
+    background-color: #355e47;
+    color: #ffffff;
+    text-align: center;
+    padding: 55px 20px;
+    border-bottom: 5px solid #d49a54;
+}
+
+.hero-banner h1 {
+    font-family: 'Trebuchet MS', Helvetica, sans-serif;
+    font-size: 2.5rem;
+    margin: 0 0 10px 0;
+    color: #ffffff;
+}
+
+.hero-banner p {
+    font-size: 1.15rem;
+    color: #e3efe6;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+/* Main Content Wrapper Div */
+.content-box {
+    background-color: #ffffff;
+    max-width: 960px;
+    margin: 30px auto;
+    padding: 32px;
+    border-radius: 8px;
+    border: 1px solid #cdd8ce;
+    box-shadow: 0 4px 12px rgba(30, 45, 36, 0.08);
+}
+
+.content-box h2 {
+    font-family: 'Trebuchet MS', Helvetica, sans-serif;
+    color: #214030;
+    border-bottom: 2px solid #d49a54;
+    padding-bottom: 6px;
+    margin-top: 0;
+}
+
+/* Feature Image Styling */
+.feature-img {
+    width: 100%;
+    max-height: 460px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 3px solid #cdd8ce;
+    margin: 15px 0;
+}
+
+.img-caption {
+    font-size: 0.9rem;
+    color: #4f6356;
+    font-style: italic;
+    text-align: center;
+    margin-top: -8px;
+    margin-bottom: 20px;
+}
+
+/* Responsive Video Container */
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 ratio */
+    height: 0;
+    overflow: hidden;
+    border-radius: 6px;
+    margin: 20px 0;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Tableau Container */
+.tableau-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 15px;
+    border: 1px solid #cdd8ce;
+    border-radius: 6px;
+    padding: 8px;
+    background-color: #fafcfa;
+}
+
+.embed-fallback {
+    margin-top: 15px;
+    padding: 22px;
+    border: 1px solid #cdd8ce;
+    border-radius: 6px;
+    background-color: #fafcfa;
+    text-align: center;
+}
+
+.embed-fallback p {
+    margin-top: 0;
+}
+
+.embed-fallback a {
+    color: #214030;
+    font-weight: bold;
+}
+
+/* Footer Div */
+.scratch-footer {
+    background-color: #214030;
+    color: #dcebe0;
+    text-align: center;
+    padding: 20px;
+    font-family: 'Trebuchet MS', Helvetica, sans-serif;
+    font-size: 0.9rem;
+    margin-top: 40px;
+}
+
+.scratch-footer a {
+    color: #f7b267;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.scratch-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    .top-nav {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .top-nav a {
+        margin-left: 0;
+    }
+
+    .hero-banner {
+        padding: 40px 16px;
+    }
+
+    .hero-banner h1 {
+        font-size: 2rem;
+    }
+
+    .content-box {
+        margin: 20px 12px;
+        padding: 20px;
+    }
+}

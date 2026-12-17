@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trailhead Word Scramble | Mini Web App</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #214030, #3e6b52);
+            color: #1e2d24;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .app-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+        h1 {
+            margin-top: 0;
+            color: #214030;
+            font-size: 1.75rem;
+        }
+        .subtitle {
+            color: #5a6d60;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            background: #eef3ed;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #214030;
+        }
+        .scrambled-word {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 6px;
+            color: #b86f24;
+            background: #faf6f0;
+            border: 2px dashed #d49a54;
+            border-radius: 8px;
+            padding: 16px 10px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+        .hint-box {
+            font-size: 0.95rem;
+            color: #3f5245;
+            margin-bottom: 18px;
+            min-height: 24px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 1.05rem;
+            border: 2px solid #cdd8ce;
+            border-radius: 8px;
+            outline: none;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        input[type="text"]:focus {
+            border-color: #214030;
+        }
+        .btn-row {
+            display: flex;
+            gap: 10px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .btn-submit {
+            background-color: #214030;
+            color: #ffffff;
+        }
+        .btn-skip {
+            background-color: #d49a54;
+            color: #ffffff;
+        }
+        .btn-hint {
+            background-color: #eef3ed;
+            color: #214030;
+            margin-top: 10px;
+            width: 100%;
+        }
+        .feedback {
+            margin-top: 14px;
+            font-weight: 600;
+            min-height: 24px;
+        }
+        .feedback.correct { color: #216e39; }
+        .feedback.wrong { color: #b52b27; }
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #e3efe6;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-card">
+        <h1>Trailhead Word Scramble</h1>
+        <p class="subtitle">Unscramble the National Park &amp; outdoor adventure words!</p>
+
+        <div class="stats-bar">
+            <span>Score: <span id="score">0</span></span>
+            <span>Streak: <span id="streak">0</span></span>
+        </div>
+
+        <div class="scrambled-word" id="scrambledWord">---</div>
+        <div class="hint-box" id="hintBox">Click "Show Hint" if you get stuck.</div>
+
+        <input type="text" id="guessInput" placeholder="Type your guess..." autocomplete="off" aria-label="Your answer">
+
+        <div class="btn-row">
+            <button class="btn-submit" onclick="checkGuess()">Check Answer</button>
+            <button class="btn-skip" onclick="nextWord()">Next Word</button>
+        </div>
+        <button class="btn-hint" onclick="showHint()">Show Hint</button>
+
+        <div class="feedback" id="feedback"></div>
+    </div>
+
+    <a class="back-link" href="scratch.html">&larr; Back to From-Scratch Page</a>
+
+    <script>
+        const words = [
+            { word: "CANYON", hint: "A deep gorge carved by a river over millions of years." },
+            { word: "SUMMIT", hint: "The highest peak or top of a mountain." },
+            { word: "GEYSER", hint: "A hot spring that erupts with jets of water and steam." },
+            { word: "ARCHES", hint: "Famous Utah park named after natural sandstone bridges." },
+            { word: "COMPASS", hint: "A classic navigation tool that always points north." },
+            { word: "GLACIER", hint: "A massive, slow-moving body of compacted ice." },
+            { word: "SWITCHBACK", hint: "A zigzagging trail used to climb steep terrain." },
+            { word: "BINOCULARS", hint: "Used to spot distant wildlife on the trail." },
+            { word: "BACKPACK", hint: "Essential gear carrier for every day hike." },
+            { word: "WILDERNESS", hint: "Untamed, protected natural land." }
+        ];
+
+        let currentObj = null;
+        let score = 0;
+        let streak = 0;
+        let answered = false;
+
+        function scramble(str) {
+            const arr = str.split('');
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            const result = arr.join('');
+            return result === str ? scramble(str) : result;
+        }
+
+        function nextWord() {
+            let randomIndex = Math.floor(Math.random() * words.length);
+            if (words.length > 1) {
+                while (currentObj && words[randomIndex].word === currentObj.word) {
+                    randomIndex = Math.floor(Math.random() * words.length);
+                }
+            }
+            currentObj = words[randomIndex];
+            answered = false;
+            document.getElementById("scrambledWord").textContent = scramble(currentObj.word);
+            document.getElementById("hintBox").textContent = 'Click "Show Hint" if you get stuck.';
+            document.getElementById("guessInput").value = "";
+            document.getElementById("feedback").textContent = "";
+            document.getElementById("feedback").className = "feedback";
+            document.getElementById("guessInput").focus();
+        }
+
+        function showHint() {
+            if (currentObj) {
+                document.getElementById("hintBox").textContent = "Hint: " + currentObj.hint;
+            }
+        }
+
+        function checkGuess() {
+            if (!currentObj || answered) return;
+
+            const guess = document.getElementById("guessInput").value.trim().toUpperCase();
+            const feedback = document.getElementById("feedback");
+
+            if (!guess) {
+                feedback.textContent = "Please enter a guess first!";
+                feedback.className = "feedback wrong";
+                return;
+            }
+
+            if (guess === currentObj.word) {
+                answered = true;
+                score += 10;
+                streak += 1;
+                document.getElementById("score").textContent = score;
+                document.getElementById("streak").textContent = streak;
+                feedback.textContent = "Correct! +10 points 🎉";
+                feedback.className = "feedback correct";
+                setTimeout(nextWord, 1200);
+            } else {
+                streak = 0;
+                document.getElementById("streak").textContent = streak;
+                feedback.textContent = "Not quite—try again or use a hint!";
+                feedback.className = "feedback wrong";
+            }
+        }
+
+        document.getElementById("guessInput").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") {
+                checkGuess();
+            }
+        });
+
+        nextWord();
+    </script>
+
+</body>
+</html>
